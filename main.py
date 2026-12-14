@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Loaf Achieved, Barely — copy the bundled entry.png to the output dir.
 
+Revision note: validation runs before copying, so an oversized or
+malformed image can never reach the output directory.
+
 Validates the PNG signature, dimensions (<=1024x1024) and size
 (<=1 MiB) before writing, using only the standard library.
 """
@@ -39,5 +42,6 @@ def main() -> int:
     return 0
 
 
+# Propagate the exit code so validation failures are not silent.
 if __name__ == "__main__":
     sys.exit(main())
